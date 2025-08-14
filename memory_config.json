@@ -1,0 +1,31 @@
+{
+  "memory_optimizer": {
+    "memory_threshold": 0.8,
+    "cleanup_interval": 300,
+    "aggressive_mode": false,
+    "whitelist_processes": [
+      "dwm.exe",
+      "csrss.exe", 
+      "winlogon.exe",
+      "explorer.exe",
+      "svchost.exe",
+      "System",
+      "Registry",
+      "smss.exe"
+    ],
+    "min_memory_to_clean_mb": 100,
+    "max_history_points": 20
+  },
+  "vram_cleaner": {
+    "cleanup_threshold_mb": 512,
+    "low_usage_threshold": 5.0,
+    "auto_cleanup_threshold": 85,
+    "monitor_interval": 60
+  },
+  "general": {
+    "enable_logging": true,
+    "log_level": "INFO",
+    "auto_start": false,
+    "startup_delay": 30
+  }
+}
