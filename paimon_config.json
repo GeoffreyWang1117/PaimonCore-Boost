@@ -1,0 +1,47 @@
+{
+  "compilers": {
+    "msvc": {
+      "name": "MSVC",
+      "version_check_cmd": "cl",
+      "common_paths": [
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvarsall.bat",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\VC\\Auxiliary\\Build\\vcvarsall.bat",
+        "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Auxiliary\\Build\\vcvarsall.bat",
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\VC\\Auxiliary\\Build\\vcvarsall.bat",
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Professional\\VC\\Auxiliary\\Build\\vcvarsall.bat"
+      ],
+      "compile_flags": "/EHsc /O2 /std:c++17",
+      "output_flag": "/Fe:"
+    },
+    "clang": {
+      "name": "Clang",
+      "version_check_cmd": "clang++ --version",
+      "executable": "clang++",
+      "compile_flags": "-std=c++17 -O2 -Wall",
+      "output_flag": "-o"
+    },
+    "gcc": {
+      "name": "GCC",
+      "version_check_cmd": "g++ --version",
+      "executable": "g++",
+      "compile_flags": "-std=c++17 -O2 -Wall",
+      "output_flag": "-o"
+    }
+  },
+  "paths": {
+    "cpp_benchmark_dir": "cpp_benchmark",
+    "results_dir": "cpp_compile_results",
+    "temp_dir": "temp"
+  },
+  "performance": {
+    "default_intensity": 0.7,
+    "max_temperature": 85,
+    "monitoring_interval": 1.0,
+    "thermal_throttle_temp": 80
+  },
+  "system": {
+    "min_cores": 8,
+    "required_windows_version": "10.0.22000",
+    "supported_cpu_vendors": ["Intel", "AMD"]
+  }
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaimonCore Boost - 移动端演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .demo-panel {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .cpu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .core {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .core.p-core {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        }
+
+        .core.e-core {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+
+        .core.active {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255,107,107,0.5);
+            animation: pulse 1.5s infinite;
+        }
+
+        .core.e-core.active {
+            box-shadow: 0 5px 15px rgba(78,205,196,0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1.1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .status-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .status-card h3 {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .status-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .performance-results {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .perf-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .perf-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .perf-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .perf-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .github-btn {
+            display: block;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎮 PaimonCore Boost</h1>
+        <p>智能P/E核调度器</p>
+    </div>
+
+    <div class="demo-panel">
+        <h2 style="text-align: center; margin-bottom: 15px;">🚀 CPU核心状态</h2>
+        
+        <div style="text-align: center; margin-bottom: 10px;">
+            <small>🔴 P核 (性能核心) | 🟢 E核 (效率核心)</small>
+        </div>
+        
+        <div class="cpu-grid">
+            <div class="core p-core">P1</div>
+            <div class="core p-core">P2</div>
+            <div class="core p-core">P3</div>
+            <div class="core p-core">P4</div>
+            <div class="core p-core">P5</div>
+            <div class="core p-core">P6</div>
+            <div class="core p-core">P7</div>
+            <div class="core p-core">P8</div>
+            <div class="core e-core">E1</div>
+            <div class="core e-core">E2</div>
+            <div class="core e-core">E3</div>
+            <div class="core e-core">E4</div>
+            <div class="core e-core">E5</div>
+            <div class="core e-core">E6</div>
+            <div class="core e-core">E7</div>
+            <div class="core e-core">E8</div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="startDemo()">
+                🎯 启动P核激活演示
+            </button>
+            <button class="btn btn-secondary" onclick="resetDemo()">
+                🔄 重置演示
+            </button>
+        </div>
+
+        <div class="status-grid">
+            <div class="status-card">
+                <h3>P核激活率</h3>
+                <div class="value" id="pCoreUsage">0%</div>
+            </div>
+            <div class="status-card">
+                <h3>性能提升</h3>
+                <div class="value" id="perfGain">+0%</div>
+            </div>
+            <div class="status-card">
+                <h3>CPU使用率</h3>
+                <div class="value" id="cpuUsage">15%</div>
+            </div>
+            <div class="status-card">
+                <h3>E核使用率</h3>
+                <div class="value" id="eCoreUsage">8%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="performance-results">
+        <h2>🏆 实测性能提升</h2>
+        <p style="margin-bottom: 15px;">基于Intel 12代处理器</p>
+        
+        <div class="perf-grid">
+            <div class="perf-item">
+                <div class="perf-value">11.69%</div>
+                <div class="perf-label">最大性能提升</div>
+            </div>
+            <div class="perf-item">
+                <div class="perf-value">6.11%</div>
+                <div class="perf-label">平均性能提升</div>
+            </div>
+            <div class="perf-item">
+                <div class="perf-value">100%</div>
+                <div class="perf-label">编译成功率</div>
+            </div>
+            <div class="perf-item">
+                <div class="perf-value">0秒</div>
+                <div class="perf-label">启动延迟</div>
+            </div>
+        </div>
+
+        <a href="https://github.com/GeoffreyWang1117/PaimonCore-Boost" class="github-btn">
+            📱 查看完整项目
+        </a>
+    </div>
+
+    <script>
+        let demoRunning = false;
+
+        function startDemo() {
+            if (demoRunning) return;
+            
+            demoRunning = true;
+            const pCores = document.querySelectorAll('.p-core');
+            const eCores = document.querySelectorAll('.e-core');
+            
+            let step = 0;
+            const interval = setInterval(() => {
+                step++;
+                
+                // Activate P-cores gradually
+                const activeP = Math.min(Math.floor(step / 3), pCores.length);
+                const activeE = Math.min(Math.floor(step / 6), eCores.length);
+                
+                pCores.forEach((core, index) => {
+                    if (index < activeP) {
+                        core.classList.add('active');
+                    }
+                });
+                
+                eCores.forEach((core, index) => {
+                    if (index < activeE && Math.random() > 0.4) {
+                        core.classList.add('active');
+                    }
+                });
+                
+                // Update status
+                const pUsage = activeP * 12.5;
+                const perfGain = Math.min(activeP * 1.5, 11.69);
+                const cpuUsage = 15 + activeP * 8;
+                const eUsage = 8 + activeE * 3;
+                
+                document.getElementById('pCoreUsage').textContent = pUsage.toFixed(1) + '%';
+                document.getElementById('perfGain').textContent = '+' + perfGain.toFixed(1) + '%';
+                document.getElementById('cpuUsage').textContent = cpuUsage.toFixed(0) + '%';
+                document.getElementById('eCoreUsage').textContent = eUsage.toFixed(0) + '%';
+                
+                if (step >= 30) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        alert('🎉 P核激活演示完成！\n性能提升: +11.69%');
+                        resetDemo();
+                    }, 1000);
+                }
+            }, 200);
+        }
+
+        function resetDemo() {
+            demoRunning = false;
+            
+            document.querySelectorAll('.core').forEach(core => {
+                core.classList.remove('active');
+            });
+            
+            document.getElementById('pCoreUsage').textContent = '0%';
+            document.getElementById('perfGain').textContent = '+0%';
+            document.getElementById('cpuUsage').textContent = '15%';
+            document.getElementById('eCoreUsage').textContent = '8%';
+        }
+
+        // Add touch support for cores
+        document.querySelectorAll('.core').forEach(core => {
+            core.addEventListener('click', function() {
+                if (!demoRunning) {
+                    this.classList.toggle('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

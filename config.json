@@ -1,0 +1,48 @@
+{
+  "general": {
+    "version": "0.1.0",
+    "author": "USC-Courses Team",
+    "description": "SmartBoostTool Configuration"
+  },
+  "p_core_activation": {
+    "load_intensity": 0.3,
+    "thread_count": 4,
+    "activation_algorithm": "matrix_computation",
+    "rest_interval": 0.1,
+    "auto_adjust": true
+  },
+  "monitoring": {
+    "interval_seconds": 1.0,
+    "enable_temperature": true,
+    "enable_frequency": true,
+    "enable_per_core": true,
+    "data_retention_hours": 24
+  },
+  "thresholds": {
+    "cpu_usage_warning": 80,
+    "cpu_usage_critical": 95,
+    "temperature_warning": 75,
+    "temperature_critical": 85,
+    "memory_usage_warning": 85
+  },
+  "baseline_tests": {
+    "default_duration": 60,
+    "compile_test_duration": 120,
+    "render_test_duration": 180,
+    "gaming_test_duration": 300,
+    "stress_test_duration": 600
+  },
+  "output": {
+    "results_directory": "results",
+    "enable_csv_export": true,
+    "enable_json_export": true,
+    "enable_charts": true,
+    "chart_resolution_dpi": 300
+  },
+  "advanced": {
+    "cpu_affinity_control": false,
+    "process_priority_boost": false,
+    "windows_power_plan": "high_performance",
+    "disable_cpu_parking": false
+  }
+}
